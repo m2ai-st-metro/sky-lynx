@@ -42,7 +42,19 @@ def _get_telegram_config() -> tuple[str | None, str | None]:
 
 
 def _send_telegram(message: str) -> bool:
-    """Send a Telegram message. Returns True on success."""
+    """Send a Telegram message. Returns True on success.
+
+    Log-only by default as of 2026-07-08: Sky-Lynx runs with --auto-apply, so
+    its proposals are already applied by the time they would post. On the shared
+    Telegram channel that was pure noise (a proposal followed immediately by its
+    own "accepted"). Proposals now land in analyzer.log only. Set
+    SKYLYNX_TELEGRAM=1 to restore the push if a real human-in-the-loop
+    (non-auto-apply) flow is reintroduced.
+    """
+    if os.environ.get("SKYLYNX_TELEGRAM") != "1":
+        logger.info("[sky-lynx proposal] %s", message)
+        return True
+
     bot_token, chat_id = _get_telegram_config()
     if not bot_token or not chat_id:
         logger.info("No Telegram config — logging proposal instead")
