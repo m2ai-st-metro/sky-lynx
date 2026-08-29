@@ -49,6 +49,10 @@ pr_drafter.py        # GitHub PR via gh CLI
 - **Persona-driven analysis**: Uses ST Agent Registry for consistent voice
 - **Trend-aware**: Compares current week to previous for context
 
+## Metrics Interpretation
+
+- "0 sessions with completed ideas" is expected behavior for automated pipeline execution, not a tracking bug. Interactive sessions (human + Claude Code) generate facets; automated builds do not — these are separate metrics, don't conflate them when reading the analyzer output.
+
 ## Data Sources
 
 - **Input**: `~/.claude/usage-data/facets/*.json`
